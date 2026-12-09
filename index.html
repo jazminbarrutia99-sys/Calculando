@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CALCULANDO</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+  body {
+    min-height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    background: linear-gradient(135deg, #ff8fab, #ffc2d8, #ffdde1);
+    transition: background 0.6s;
+  }
+
+  body.modo1 { background: linear-gradient(135deg, #ff2e88, #ff8fab, #ffd6e8); }
+  body.modo2 { background: linear-gradient(135deg, #ffafcc, #ffc8dd, #ffdde1); }
+  body.modo3 { background: linear-gradient(135deg, #fb6f92, #ff8fa3, #ffb3c1); }
+  body.modo4 { background: linear-gradient(135deg, #ff4d8d, #ff8fab, #fff0f6); }
+
+  .calc {
+    width: 320px; padding: 20px; border-radius: 30px;
+    background: white;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  }
+
+  h1 { text-align: center; color: #ff2e88; font-size: 28px; letter-spacing: 4px; margin-bottom: 15px; }
+
+  #pantalla {
+    width: 100%; height: 65px; border: none; outline: none;
+    background: #fff0f6; border-radius: 18px;
+    text-align: right; padding: 0 15px;
+    font-size: 32px; font-weight: bold; color: #c2185b;
+  }
+
+  .botones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 15px; }
+
+  button {
+    height: 55px; border: none; border-radius: 18px; cursor: pointer;
+    font-size: 20px; font-weight: bold; color: #a4133c;
+    background: #ffe3ef;
+    transition: all 0.2s;
+  }
+
+  /* BRILLO MÁS FUERTE - 50px */
+  button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 50px rgb(255, 46, 136), 0 0 20px rgb(255, 46, 136);
+    background: #ff8fab;
+    color: white;
+  }
+
+  button:active {
+    background: #ff2e88;
+    color: white;
+    transform: scale(0.92);
+  }
+
+  .operacion { background: #ff8fab; color: white; }
+  .igual { background: #ff2e88; color: white; grid-column: span 2; }
+  .cero { grid-column: span 2; }
+</style>
+</head>
+<body>
+
+<div class="calc">
+  <h1>CALCULANDO</h1>
+  <input type="text" id="pantalla" placeholder="0" readonly>
+  <div class="botones">
+    <button onclick="limpiar(); cambiarColor()">C</button>
+    <button onclick="borrar(); cambiarColor()">⌫</button>
+    <button onclick="agregar('%'); cambiarColor()">%</button>
+    <button class="operacion" onclick="agregar('/'); cambiarColor()">÷</button>
+    <button onclick="agregar('7'); cambiarColor()">7</button>
+    <button onclick="agregar('8'); cambiarColor()">8</button>
+    <button onclick="agregar('9'); cambiarColor()">9</button>
+    <button class="operacion" onclick="agregar('*'); cambiarColor()">×</button>
+    <button onclick="agregar('4'); cambiarColor()">4</button>
+    <button onclick="agregar('5'); cambiarColor()">5</button>
+    <button onclick="agregar('6'); cambiarColor()">6</button>
+    <button class="operacion" onclick="agregar('-'); cambiarColor()">−</button>
+    <button onclick="agregar('1'); cambiarColor()">1</button>
+    <button onclick="agregar('2'); cambiarColor()">2</button>
+    <button onclick="agregar('3'); cambiarColor()">3</button>
+    <button class="operacion" onclick="agregar('+'); cambiarColor()">+</button>
+    <button class="cero" onclick="agregar('0'); cambiarColor()">0</button>
+    <button onclick="agregar('.'); cambiarColor()">.</button>
+    <button class="igual" onclick="calcular(); cambiarColor()">=</button>
+  </div>
+</div>
+
+<script>
+  let pantalla = document.getElementById('pantalla');
+  let contador = 0;
+  function agregar(v) { pantalla.value += v; }
+  function limpiar() { pantalla.value = ''; }
+  function borrar() { pantalla.value = pantalla.value.slice(0, -1); }
+  function calcular() {
+    try { pantalla.value = eval(pantalla.value); }
+    catch { pantalla.value = 'Error'; }
+  }
+  function cambiarColor() {
+    contador++;
+    document.body.className = '';
+    if (contador % 4 === 1) document.body.classList.add('modo1');
+    if (contador % 4 === 2) document.body.classList.add('modo2');
+    if (contador % 4 === 3) document.body.classList.add('modo3');
+    if (contador % 4 === 0) document.body.classList.add('modo4');
+  }
+</script>
+</body>
+</html>
